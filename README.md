@@ -90,3 +90,36 @@ The pipeline should treat **export formats** as first-class requirements so the 
 6. Define **student model** constraints (context length, tool set) and a **filter + eval** plan for teacher-to-student parity before production swap.
 
 
+---
+
+## PII residual-risk audit
+
+This repository now includes a lightweight audit utility for checking whether redacted JSONL training data still contains common residual PII patterns.
+
+### Currently detected patterns
+
+- email addresses
+- 10-digit phone numbers
+- API-key-like strings
+- token-like strings
+
+### Run the sample audit
+
+```bash
+python training_setup_logs/pii_audit.py
+```
+
+### Run tests
+
+```bash
+pytest -q
+```
+
+### Audit output
+
+The generated audit report includes:
+
+- number of rows scanned
+- suspected rows containing residual PII
+- line-level issue summaries
+- overall residual-risk classification
